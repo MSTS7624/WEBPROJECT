@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+
+  .blue {
+    --background: 210 100% 97%;
+    --foreground: 210 100% 15%;
+    --card: 210 100% 100%;
+    --card-foreground: 210 100% 15%;
+    --popover: 210 100% 100%;
+    --popover-foreground: 210 100% 15%;
+    --primary: 210 100% 50%;
+    --primary-foreground: 210 100% 98%;
+    --secondary: 210 60% 90%;
+    --secondary-foreground: 210 100% 15%;
+    --muted: 210 60% 90%;
+    --muted-foreground: 210 30% 40%;
+    --accent: 210 60% 90%;
+    --accent-foreground: 210 100% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 210 60% 85%;
+    --input: 210 60% 85%;
+    --ring: 210 100% 50%;
+    --radius: 0.5rem;
+  }
+
+  .green {
+    --background: 120 60% 97%;
+    --foreground: 120 100% 15%;
+    --card: 120 60% 100%;
+    --card-foreground: 120 100% 15%;
+    --popover: 120 60% 100%;
+    --popover-foreground: 120 100% 15%;
+    --primary: 120 100% 40%;
+    --primary-foreground: 120 100% 98%;
+    --secondary: 120 40% 90%;
+    --secondary-foreground: 120 100% 15%;
+    --muted: 120 40% 90%;
+    --muted-foreground: 120 20% 40%;
+    --accent: 120 40% 90%;
+    --accent-foreground: 120 100% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 120 40% 85%;
+    --input: 120 40% 85%;
+    --ring: 120 100% 40%;
+    --radius: 0.5rem;
+  }
+
+  .purple {
+    --background: 270 60% 97%;
+    --foreground: 270 100% 15%;
+    --card: 270 60% 100%;
+    --card-foreground: 270 100% 15%;
+    --popover: 270 60% 100%;
+    --popover-foreground: 270 100% 15%;
+    --primary: 270 100% 50%;
+    --primary-foreground: 270 100% 98%;
+    --secondary: 270 40% 90%;
+    --secondary-foreground: 270 100% 15%;
+    --muted: 270 40% 90%;
+    --muted-foreground: 270 20% 40%;
+    --accent: 270 40% 90%;
+    --accent-foreground: 270 100% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 270 40% 85%;
+    --input: 270 40% 85%;
+    --ring: 270 100% 50%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations for theme transitions */
+@keyframes theme-transition {
+  0% { opacity: 0.8; transform: scale(0.98); }
+  50% { opacity: 0.9; transform: scale(1.01); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.theme-transition {
+  animation: theme-transition 0.3s ease-out;
+}
+
+/* Smooth color transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Theme-specific gradients */
+.light .gradient-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.dark .gradient-bg {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+.blue .gradient-bg {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.green .gradient-bg {
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+}
+
+.purple .gradient-bg {
+  background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+}
+
+/* Animate theme changes */
+@keyframes pulse-theme {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.theme-pulse {
+  animation: pulse-theme 0.6s ease-in-out;
+}
