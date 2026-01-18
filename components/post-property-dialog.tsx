@@ -547,25 +547,31 @@ const handleSubmit = async () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6 text-center">
-                    <Upload className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                    <p className="text-sm text-muted-foreground mb-4">
-                      ছবি আপলোড করতে ক্লিক করুন বা ড্র্যাগ করুন (সর্বোচ্চ ১০টি)
-                    </p>
-                    <Input
-                      type="file"
-                      multiple
-                      accept="image/*"
-                      onChange={handleImageUpload}
-                      className="hidden"
-                      id="image-upload"
-                    />
-                    <Label htmlFor="image-upload">
-                      <Button variant="outline" className="cursor-pointer">
-                        ছবি নির্বাচন করুন
-                      </Button>
-                    </Label>
-                  </div>
+                  {/* Step 3: Amenities & Images সেকশনে গিয়ে এই কোডটি রিপ্লেস করুন */}
+
+<div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6 text-center">
+  <Upload className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+  <p className="text-sm text-muted-foreground mb-4">
+    ছবি আপলোড করতে ক্লিক করুন (সর্বোচ্চ ১০টি)
+  </p>
+  
+  {/* ইনপুট ফিল্ডটি লেবেলের আগেই রাখুন */}
+  <input
+    type="file"
+    multiple
+    accept="image/*"
+    onChange={handleImageUpload}
+    className="hidden"
+    id="image-upload"
+  />
+  
+  <Label 
+    htmlFor="image-upload" 
+    className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 cursor-pointer"
+  >
+    ছবি নির্বাচন করুন
+  </Label>
+</div>
 
                   {formData.images.length > 0 && (
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
